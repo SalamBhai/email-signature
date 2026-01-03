@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JCI Ikeja Email Signature Generator</title>
+  <style>
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f5f7fa;
+      padding: 40px;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+    }
+
+    .card {
+      background: #ffffff;
+      padding: 24px;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+
+    h2 {
+      margin-top: 0;
+      color: #0A1F44;
+    }
+
+    label {
+      display: block;
+      margin-top: 14px;
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin-top: 6px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      font-size: 14px;
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 12px 18px;
+      background: #0076C8;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #005fa3;
+    }
+
+    /* Signature Styles */
+    #signature-wrapper {
+      background: #ffffff;
+      padding: 16px;
+      border: 1px dashed #ccc;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>JCI Ikeja – Official Email Signature Generator</h1>
+  <p>Fill in your details. Click generate. Copy the signature and paste into Gmail or Outlook.</p>
+  <button onclick="openInstructions()" style="margin-bottom:24px;">How to install (Gmail & Outlook)</button>
+
+  <div class="container">
+
+    <!-- FORM -->
+    <div class="card">
+      <h2>Member Details</h2>
+
+      <label>Full Name</label>
+      <input id="name" placeholder="e.g. Sheriffdeen Saula" />
+
+      <label>Role / Portfolio</label>
+      <select id="role" style="width:100%; padding:10px; margin-top:6px; border:1px solid #ccc; border-radius:4px; font-size:14px;">
+        <option value="">Select role</option>
+        <option>President</option>
+        <option>Vice President, Individual & Community</option>
+        <option>Vice President, Business & International</option>
+        <option>Secretary</option>
+        <option>Treasurer</option>
+        <option>Director of Meetings</option>
+        <option>Director of Membership</option>
+        <option>Chairperson, Brands & Communications</option>
+        <option>Chairperson, Business Development</option>
+        <option>Chairperson, Community Development</option>
+        <option>Immediate Past President</option>
+      </select>
+
+      <label>Phone Number</label>
+      <input id="phone" placeholder="e.g. +234 816 936 4288" />
+
+      <label>Email Address</label>
+      <input id="email" placeholder="e.g. name@jciikeja.org" />
+
+      <label>Profile Photo</label>
+      <input type="file" id="photoUpload" accept="image/*" />
+      <small style="display:block; margin-top:6px; color:#666;">Upload a clear headshot. Image will be hosted automatically.</small>
+      <input type="hidden" id="photo" />
+
+      <button onclick="generateSignature()">Generate Signature</button>
+      <button onclick="copySignature()">Copy Signature</button>
+    </div>
+
+    <!-- SIGNATURE PREVIEW -->
+    <div class="card">
+      <h2>Preview</h2>
+
+      <div id="signature-wrapper">
+        <table width="100%" cellpadding="0" cellspacing="0" style="font-family: Arial, Helvetica, sans-serif;">
+          <tr>
+            <td>
+              <table width="600" cellpadding="0" cellspacing="0" style="border-collapse: collapse;">
+                <tr>
+
+                  <!-- Profile Image -->
+                  <td width="120" valign="top" style="padding-right:16px;">
+                    <img id="sig-photo" src="" width="100" height="100" style="border-radius:50%; display:block;" />
+                  </td>
+
+                  <!-- Main Content -->
+                  <td valign="top">
+                    <table width="100%" cellpadding="0" cellspacing="0">
+                      <tr>
+                        <td id="sig-name" style="font-size:18px;font-weight:bold;color:#0A1F44;">Full Name</td>
+                      </tr>
+                      <tr>
+                        <td id="sig-role" style="font-size:14px;color:#0076C8;padding-top:4px;">Role</td>
+                      </tr>
+                      <tr>
+                        <td style="font-size:13px;color:#555;padding-top:2px;">Junior Chamber International Ikeja</td>
+                      </tr>
+                      <tr>
+                        <td style="padding:10px 0;">
+                          <table width="100%"><tr><td height="1" style="background:#E0E0E0;"></td></tr></table>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td style="font-size:13px;color:#333;line-height:1.6;">
+                          📞 <span id="sig-phone"></span><br>
+                          ✉️ <a id="sig-email" href="#" style="color:#0076C8;text-decoration:none;"></a><br>
+                          🌐 <a href="https://www.jciikeja.org" style="color:#0076C8;text-decoration:none;">www.jciikeja.org</a>
+                        </td>
+                      </tr>
+                    </table>
+                  </td>
+
+                  <!-- Logo + QR -->
+                  <td width="120" valign="top" style="padding-left:16px;text-align:center;">
+                    <img src="https://res.cloudinary.com/day1w5css/image/upload/v1767435338/rbuoc2eyrifrto0o3hq9.png" width="120" alt="JCI Ikeja Logo" style="display:block;margin-bottom:8px;" />
+                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=100x100&data=https://www.jciikeja.org" width="80" alt="QR" style="display:block;" />
+                  </td>
+
+                </tr>
+              </table>
+            </td>
+          </tr>
+        </table>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- INSTRUCTIONS MODAL -->
+  <div id="instructionsModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.6);">
+    <div style="background:#fff; max-width:700px; margin:60px auto; padding:24px; border-radius:8px;">
+      <h2>How to Install Your Email Signature</h2>
+
+      <h3>Gmail (Web)</h3>
+      <ol>
+        <li>Open Gmail on a desktop browser</li>
+        <li>Click Settings ⚙️ → See all settings</li>
+        <li>Scroll to Signature → Create new</li>
+        <li>Paste the copied signature into the box</li>
+        <li>Set it as default for new emails and replies</li>
+        <li>Save changes</li>
+      </ol>
+
+      <h3>Outlook (Web)</h3>
+      <ol>
+        <li>Go to outlook.office.com</li>
+        <li>Settings ⚙️ → Mail → Compose and reply</li>
+        <li>Paste the copied signature</li>
+        <li>Enable signature for new mails and replies</li>
+        <li>Save</li>
+      </ol>
+
+      <p><strong>Note:</strong> Outlook may block images for first-time senders. Click “Trust sender” to display the full signature.</p>
+
+      <button onclick="closeInstructions()">Close</button>
+    </div>
+  </div>
+
+  <script>
+    const CLOUDINARY_CLOUD_NAME = "day1w5css"; 
+    const CLOUDINARY_UPLOAD_PRESET = "jci_signature_photos";
+
+    document.getElementById('photoUpload').addEventListener('change', async function () {
+      const file = this.files[0];
+      if (!file) return;
+
+      const formData = new FormData();
+      formData.append('file', file);
+      formData.append('upload_preset', CLOUDINARY_UPLOAD_PRESET);
+
+      try {
+        const res = await fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`, {
+          method: 'POST',
+          body: formData
+        });
+
+        const data = await res.json();
+        document.getElementById('photo').value = data.secure_url;
+        document.getElementById('sig-photo').src = data.secure_url;
+      } catch (err) {
+        alert('Photo upload failed. Please try again.');
+      }
+    });
+
+    function generateSignature() {
+      document.getElementById('sig-name').innerText = document.getElementById('name').value || 'Full Name';
+      document.getElementById('sig-role').innerText = document.getElementById('role').value || 'Role';
+      document.getElementById('sig-phone').innerText = document.getElementById('phone').value || '';
+
+      const email = document.getElementById('email').value;
+      const emailEl = document.getElementById('sig-email');
+      emailEl.innerText = email;
+      emailEl.href = 'mailto:' + email;
+
+      const photo = document.getElementById('photo').value;
+      if (photo) document.getElementById('sig-photo').src = photo;
+    }
+
+    function openInstructions() {
+      document.getElementById('instructionsModal').style.display = 'block';
+    }
+
+    function closeInstructions() {
+      document.getElementById('instructionsModal').style.display = 'none';
+    }
+
+    function copySignature() {
+      const range = document.createRange();
+      range.selectNode(document.getElementById('signature-wrapper'));
+      window.getSelection().removeAllRanges();
+      window.getSelection().addRange(range);
+      document.execCommand('copy');
+      alert('Signature copied. Click "how to install" for instructions.');
+    }
+  </script>
+
+</body>
+</html>
